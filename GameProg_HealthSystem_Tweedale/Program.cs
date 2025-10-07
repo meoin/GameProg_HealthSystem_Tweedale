@@ -24,7 +24,15 @@ namespace GameProg_HealthSystem_Tweedale
             UnitTestHealthSystem();
             UnitTestXPSystem();;
 
-            //ShowHUD();
+            // The unit tests for XP all only cover single level ups (1->2, 2->3, etc) but none are provided that multiple levels can be gained from a single level up
+            // This is a worthwhile test to include in my opinion, as its easy to only run "check for level up and level up if so" code once and then overlook extra XP that could lead to more levels
+            Debug.WriteLine("Testing multiple level-ups from one single EXP gain...");
+            xp = 0;
+            level = 1;
+            IncreaseXP(399);
+            Debug.Assert(xp == 99);
+            Debug.Assert(level == 3);
+            Debug.WriteLine("Multiple level ups passes unit testing");
         }
 
         static void ShowHUD() 
